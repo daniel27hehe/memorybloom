@@ -188,10 +188,11 @@ function AlbumsContent() {
                       {album.photos.length > 0 ? (
                         <div className="grid grid-cols-2 gap-0.5 w-full h-full">
                           {album.photos.slice(0, 4).map((photo) => (
-                            <div key={photo.id} className={`overflow-hidden ${album.photos.length === 1 ? "col-span-2 row-span-2" : ""}`}>
+                            <div key={photo.id} className={`relative overflow-hidden ${album.photos.length === 1 ? "col-span-2 row-span-2" : ""}`}>
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={photo.url}
-                                alt=""
+                                alt="Album cover"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                 loading="lazy"
                               />
@@ -239,7 +240,7 @@ function AlbumsContent() {
                   </Link>
                   
                   {/* Action buttons */}
-                  {session?.user && (session.user as any).id === album.user.id && (
+                  {session?.user && (session.user as { id?: string }).id === album.user.id && (
                     <div className="absolute top-3 right-3 flex gap-1 z-10 pointer-events-auto">
                       <button
                         onClick={(e) => {

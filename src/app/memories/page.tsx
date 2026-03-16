@@ -104,14 +104,14 @@ export default function MemoriesPage() {
   }, [photos]);
 
   const formatDateKey = (key: string) => {
-    const [year, month, day] = key.split("-");
+    const [yearStr, monthStr, dayStr] = key.split("-");
     return new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric" }).format(
-      new Date(parseInt(year), parseInt(month) - 1, parseInt(day))
+      new Date(parseInt(yearStr), parseInt(monthStr) - 1, parseInt(dayStr))
     );
   };
 
   const formatDayAbbr = (key: string) => {
-    const [year, month, day] = key.split("-");
+    const [, , day] = key.split("-");
     return String(parseInt(day));
   };
 
@@ -285,7 +285,7 @@ export default function MemoriesPage() {
                   )}
                   {d.photoUrl && (
                     <div className="mt-3 w-full h-28 rounded-lg overflow-hidden shrink-0">
-                      <img src={d.photoUrl} alt={d.title} className="w-full h-full object-cover" />
+                      <img src={d.photoUrl} alt={d.title || "Special date photo"} className="w-full h-full object-cover" />
                     </div>
                   )}
                   <p className="text-xs text-night-400 mt-2">
@@ -548,7 +548,7 @@ export default function MemoriesPage() {
                   />
                   {photoPreview ? (
                     <div className="relative w-full h-32 rounded-xl overflow-hidden border border-bloom-100 group">
-                      <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
+                      <img src={photoPreview} alt="Preview photo" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-sm">
                         <button
                           type="button"

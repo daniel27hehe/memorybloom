@@ -50,7 +50,7 @@ const EMOJIS = ["❤️", "😍", "😂", "😢", "🔥"];
 
 export default function PhotoDetailModal({ photoId, isOpen, onClose, onUpdate }: PhotoDetailModalProps) {
   const { data: session } = useSession();
-  const currentUserId = session?.user && (session.user as any).id;
+  const currentUserId = session?.user?.id;
 
   const [photo, setPhoto] = useState<PhotoDetail | null>(null);
   const [reactions, setReactions] = useState<ReactionData[]>([]);
@@ -269,7 +269,7 @@ export default function PhotoDetailModal({ photoId, isOpen, onClose, onUpdate }:
                 <>
                   <img
                     src={photo.url}
-                    alt={photo.caption || ""}
+                    alt={photo.caption || "Photo detail"}
                     className="max-w-full h-full object-contain p-2"
                   />
                   {/* Image overlay with options menu */}
@@ -329,7 +329,7 @@ export default function PhotoDetailModal({ photoId, isOpen, onClose, onUpdate }:
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-bloom-300 to-petal-300 flex items-center justify-center text-white text-sm font-medium shadow-sm">
                         {photo.user.avatar ? (
-                          <img src={photo.user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
+                          <img src={photo.user.avatar} alt="User avatar" className="w-full h-full rounded-full object-cover" />
                         ) : (
                           photo.user.name?.charAt(0)?.toUpperCase()
                         )}
@@ -466,7 +466,7 @@ export default function PhotoDetailModal({ photoId, isOpen, onClose, onUpdate }:
                       <div key={comment.id} className="flex gap-3">
                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-bloom-200 to-petal-200 flex items-center justify-center text-night-600 text-xs font-medium flex-shrink-0 shadow-sm">
                           {comment.user.avatar ? (
-                            <img src={comment.user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
+                            <img src={comment.user.avatar} alt="Commenter avatar" className="w-full h-full rounded-full object-cover" />
                           ) : (
                             comment.user.name?.charAt(0)?.toUpperCase()
                           )}

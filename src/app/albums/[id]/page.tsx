@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useParams, useRouter } from "next/navigation";
-// @ts-ignore - NextAuth types are sometimes flaky with TS strict mode in this specific app setup, but it works at runtime
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import DashboardLayout from "@/components/layout/DashboardLayout";
@@ -56,7 +55,7 @@ function AlbumDetailContent() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  const isOwner = session?.user && album?.userId === (session.user as any).id;
+  const isOwner = session?.user && album?.userId === (session.user as { id?: string }).id;
 
   const fetchAlbum = useCallback(
     async (page = 1, append = false) => {

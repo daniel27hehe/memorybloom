@@ -48,7 +48,7 @@ export default function PhotoCard({ photo, onClick }: PhotoCardProps) {
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-gradient-to-br from-bloom-300 to-petal-300 flex items-center justify-center text-white text-[10px] font-medium">
                 {photo.user.avatar ? (
-                  <img src={photo.user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
+                  <img src={photo.user.avatar} alt="User avatar" className="w-full h-full rounded-full object-cover" />
                 ) : (
                   photo.user.name?.charAt(0)?.toUpperCase()
                 )}

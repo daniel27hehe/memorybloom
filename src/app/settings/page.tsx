@@ -153,7 +153,7 @@ function SettingsContent() {
               />
               <div className="w-20 h-20 rounded-full bg-gradient-to-br from-bloom-300 to-petal-300 flex items-center justify-center text-white text-3xl font-bold shadow-md overflow-hidden relative">
                 {localAvatar || session?.user?.image ? (
-                  <img src={localAvatar || session!.user!.image!} alt="Avatar" className="w-full h-full object-cover" />
+                  <img src={localAvatar || session!.user!.image!} alt="Avatar user" className="w-full h-full object-cover" />
                 ) : (
                   session?.user?.name?.charAt(0)?.toUpperCase() || "?"
                 )}

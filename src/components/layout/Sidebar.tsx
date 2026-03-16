@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 
 const navItems = [
   {
@@ -129,7 +128,7 @@ export default function Sidebar({ userName, userAvatar, onSignOut }: SidebarProp
         <div className="flex items-center gap-3 px-3 py-2">
           <div className="w-9 h-9 rounded-full bg-gradient-to-br from-bloom-300 to-petal-300 flex items-center justify-center text-white font-medium text-sm shadow-sm ring-2 ring-white">
             {userAvatar ? (
-              <img src={userAvatar} alt="" className="w-full h-full rounded-full object-cover" />
+              <img src={userAvatar} alt="User Avatar" className="w-full h-full rounded-full object-cover" />
             ) : (
               userName?.charAt(0)?.toUpperCase() || "?"
             )}

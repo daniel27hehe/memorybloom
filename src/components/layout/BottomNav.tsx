@@ -54,11 +54,7 @@ const navItems = [
   },
 ];
 
-interface BottomNavProps {
-  onUploadClick?: () => void;
-}
-
-export default function BottomNav({ onUploadClick }: BottomNavProps) {
+export default function BottomNav() {
   const pathname = usePathname();
 
   return (

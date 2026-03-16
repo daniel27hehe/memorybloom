@@ -245,7 +245,7 @@ export default function UploadModal({ isOpen, onClose, onUploadComplete, default
                     className="flex gap-3 p-3 rounded-xl bg-white/50 border border-bloom-100"
                   >
                     <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                      <img src={f.preview} alt="" className="w-full h-full object-cover" />
+                      <img src={f.preview} alt="Upload preview" className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs text-night-400 truncate mb-1.5">{f.file.name}</p>

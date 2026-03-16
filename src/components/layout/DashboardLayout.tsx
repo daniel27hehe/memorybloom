@@ -56,7 +56,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <BottomNav onUploadClick={() => setUploadOpen(true)} />
+      <BottomNav />
 
       <UploadModal
         isOpen={uploadOpen}

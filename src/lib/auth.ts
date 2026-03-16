@@ -40,9 +40,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   callbacks: {
     async jwt({ token, user, trigger, session }) {
       if (user) {
-        token.role = (user as any).role;
+        token.role = (user as { role?: string }).role;
         token.id = user.id;
-        token.picture = user.image || (user as any).avatar;
+        token.picture = user.image || (user as { avatar?: string | null }).avatar;
       }
       if (trigger === "update" && session?.user?.image) {
         token.picture = session.user.image;
@@ -51,8 +51,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user) {
-        (session.user as any).role = token.role;
-        (session.user as any).id = token.id;
+        (session.user as { role?: string; id?: string }).role = token.role as string;
+        (session.user as { role?: string; id?: string }).id = token.id as string;
         session.user.image = token.picture as string;
       }
       return session;

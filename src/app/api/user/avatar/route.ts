@@ -56,8 +56,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ user: updatedUser }, { status: 200 });
-  } catch (error: any) {
-    console.error("Upload avatar error:", error?.message || error);
+  } catch (error) {
+    console.error("Upload avatar error:", (error as Error)?.message || error);
     return NextResponse.json({ error: "An error occurred while uploading avatar" }, { status: 500 });
   }
 }

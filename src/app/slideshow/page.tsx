@@ -92,8 +92,8 @@ export default function SlideshowPage() {
     };
   }, [resetControlsTimer]);
 
-  const goNext = () => setCurrentIndex((prev) => (prev + 1) % photos.length);
-  const goPrev = () => setCurrentIndex((prev) => (prev - 1 + photos.length) % photos.length);
+  const goNext = useCallback(() => setCurrentIndex((prev) => (prev + 1) % photos.length), [photos.length]);
+  const goPrev = useCallback(() => setCurrentIndex((prev) => (prev - 1 + photos.length) % photos.length), [photos.length]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -106,7 +106,7 @@ export default function SlideshowPage() {
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [photos.length, resetControlsTimer]);
+  }, [photos.length, resetControlsTimer, goNext, goPrev]);
 
   const currentPhoto = photos[currentIndex];
 
@@ -160,7 +160,7 @@ export default function SlideshowPage() {
           >
             <img
               src={currentPhoto.url}
-              alt={currentPhoto.caption || ""}
+              alt={currentPhoto.caption || "Slideshow photo"}
               className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
             />
           </motion.div>
